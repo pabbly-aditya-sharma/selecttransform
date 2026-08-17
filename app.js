@@ -6,11 +6,18 @@
   "use strict";
 
   // --- API URLs ---
-  // If running on Vercel, use relative path; otherwise use full Vercel URL
-  var IS_VERCEL = window.location.hostname.includes("vercel.app");
-  var CLOUD_PROXY_URL = IS_VERCEL ? "/api/proxy" : "https://st-playground.vercel.app/api/proxy";
-  var TEMPLATES_API_URL = IS_VERCEL ? "/api/templates" : "https://st-playground.vercel.app/api/templates";
-  var GENERATE_API_URL = IS_VERCEL ? "/api/generate" : "https://st-playground.vercel.app/api/generate";
+  // When deployed, the serverless functions live on the same origin, so relative
+  // paths work on vercel.app previews and on any custom domain alike.
+  // When opened locally, point LOCAL_API_BASE at a deployed URL, or leave it
+  // empty and run `vercel dev` to serve the functions on the same origin.
+  var LOCAL_API_BASE = "";
+  var IS_LOCAL =
+    window.location.protocol === "file:" ||
+    ["localhost", "127.0.0.1", "::1"].indexOf(window.location.hostname) > -1;
+  var API_BASE = IS_LOCAL ? LOCAL_API_BASE : "";
+  var CLOUD_PROXY_URL = API_BASE + "/api/proxy";
+  var TEMPLATES_API_URL = API_BASE + "/api/templates";
+  var GENERATE_API_URL = API_BASE + "/api/generate";
 
   // --- Built-in Example Data ---
   var EXAMPLES = {

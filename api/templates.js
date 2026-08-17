@@ -1,8 +1,8 @@
 // GitHub-backed CRUD for shared templates
 // Templates are stored in templates.json in the repo
 
-const REPO_OWNER = "pabbly-prahlad-chauhan";
-const REPO_NAME = "selecttransform-playground";
+const REPO_OWNER = "pabbly-aditya-sharma";
+const REPO_NAME = "selecttransform";
 const FILE_PATH = "templates.json";
 const BRANCH = "main";
 
